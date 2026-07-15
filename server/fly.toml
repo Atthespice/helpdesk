@@ -1,0 +1,33 @@
+# Placeholder Fly.io app config — provisioned, not deployed (no Fly account/CLI access in
+# this environment; the Dockerfile itself is untested against a real Docker daemon too).
+# Before using: `fly launch --no-deploy` to generate a real `app`/region, then `fly deploy`.
+# See ../DEPLOYMENT.md for the full runbook and required secrets.
+
+app = "helpdesk-api"       # rename after `fly launch` assigns/reserves the real app name
+primary_region = "iad"     # pick the region closest to the Supabase project's region
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3001"
+  NODE_ENV = "production"
+
+[[services]]
+  internal_port = 3001
+  protocol = "tcp"
+  auto_stop_machines = false   # WebSocket chat needs a persistently-running instance
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [[services.http_checks]]
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "get"
+    path = "/health"

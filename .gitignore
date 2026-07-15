@@ -1,0 +1,38 @@
+# dependencies
+node_modules
+
+# env files (secrets)
+.env
+.env.*
+!.env.example
+
+# build output
+dist
+dist-ssr
+build
+out
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# caches
+.cache
+.eslintcache
+*.tsbuildinfo
+
+# test artifacts
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# local tool state
+.claude/

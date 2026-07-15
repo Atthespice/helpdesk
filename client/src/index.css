@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+/* Brand ramp lifted directly from the dataviz skill's validated sequential-blue palette
+   (references/palette.md) — brand-500 (#2a78d6) is the same blue already used for the
+   dashboard's category bars, so the whole app shares one validated accent instead of an
+   ad hoc Tailwind blue. */
+@theme {
+  --color-brand-50: #eaf2fc;
+  --color-brand-100: #cde2fb;
+  --color-brand-200: #9ec5f4;
+  --color-brand-300: #6da7ec;
+  --color-brand-400: #3987e5;
+  --color-brand-500: #2a78d6;
+  --color-brand-600: #256abf;
+  --color-brand-700: #184f95;
+  --color-brand-800: #104281;
+  --color-brand-900: #0d366b;
+}
